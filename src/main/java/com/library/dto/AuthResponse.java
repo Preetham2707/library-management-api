@@ -1,0 +1,29 @@
+package com.library.dto;
+
+public class AuthResponse {
+    private String token;
+    private String username;
+    private String role;
+    private Long memberId;
+
+    public AuthResponse() {}
+
+    public AuthResponse(String token, String username, String role, Long memberId) {
+        this.token = token;
+        this.username = username;
+        this.role = role;
+        this.memberId = memberId;
+    }
+
+    public String getToken() { return token; }
+    public void setToken(String token) { this.token = token; }
+
+    public String getUsername() { return username; }
+    public void setUsername(String username) { this.username = username; }
+
+    public String getRole() { return role; }
+    public void setRole(String role) { this.role = role; }
+
+    public Long getMemberId() { return memberId; }
+    public void setMemberId(Long memberId) { this.memberId = memberId; }
+}

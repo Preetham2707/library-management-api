@@ -1,0 +1,17 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+### IDE Settings ###
+.idea/
+.vscode/
+*.iws
+*.iml
+*.ipr
+
+### Database & Logs ###
+*.db
+*.log
+
+### OS Generated ###
+.DS_Store
+Thumbs.db

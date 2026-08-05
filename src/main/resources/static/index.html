@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LibFlow - Smart Library Management Portal</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-book-bookmark"></i>
+                </div>
+                <div class="brand-text">
+                    <h2>LibFlow</h2>
+                    <span id="portalSubtag">Library Portal</span>
+                </div>
+            </div>
+
+            <!-- Dynamic Role Badge -->
+            <div class="role-badge-container" id="roleBadgeContainer">
+                <span class="role-pill user-pill" id="currentRolePill"><i class="fa-solid fa-user"></i> Member Portal</span>
+            </div>
+
+            <nav class="nav-menu" id="navMenu">
+                <!-- Navigation items dynamically rendered based on Admin vs User role -->
+            </nav>
+
+            <div class="user-profile-widget" id="userProfileWidget">
+                <div class="user-avatar" id="userAvatar">U</div>
+                <div class="user-info">
+                    <span class="user-name" id="userName">Member User</span>
+                    <span class="user-role" id="userRole">ROLE_MEMBER</span>
+                </div>
+                <button class="btn-icon" id="switchAccountBtn" title="Switch Portal / Account">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header Bar -->
+            <header class="top-header">
+                <div class="page-title">
+                    <h1 id="activeTabTitle">My Dashboard</h1>
+                    <p id="activeTabSubtitle">Personal loans and library management overview</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" id="refreshDataBtn">
+                        <i class="fa-solid fa-rotate-right"></i> Refresh
+                    </button>
+                    <button class="btn btn-primary" id="headerActionBtn">
+                        <i class="fa-solid fa-plus"></i> Request New Book
+                    </button>
+                </div>
+            </header>
+
+            <!-- Tab Content Container -->
+            <div class="content-body">
+                
+                <!-- TAB 1: DASHBOARD -->
+                <section class="tab-pane active" id="tab-dashboard">
+                    <!-- Dynamic Stats Grid -->
+                    <div class="stats-grid" id="statsGrid">
+                        <!-- Stats rendered via JS -->
+                    </div>
+
+                    <!-- Dashboard Sections -->
+                    <div class="dashboard-grid">
+                        <div class="card card-recent">
+                            <div class="card-header">
+                                <h3 id="recentLoansHeader"><i class="fa-solid fa-clock"></i> My Borrowed Books</h3>
+                                <button class="btn-text" id="viewAllLoansBtn">View All</button>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Loan ID</th>
+                                            <th>Book ID</th>
+                                            <th>Borrow Date</th>
+                                            <th>Due Date</th>
+                                            <th>Status</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="recentLoansTableBody">
+                                        <tr><td colspan="6" class="text-center">Loading loans...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="card card-actions">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-bolt"></i> Quick Shortcuts</h3>
+                            </div>
+                            <div class="quick-action-buttons" id="quickActionButtons">
+                                <!-- Shortcuts rendered via JS -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 2: BOOKS CATALOG -->
+                <section class="tab-pane" id="tab-books">
+                    <div class="toolbar">
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="bookSearchInput" placeholder="Search by title, author, or ISBN...">
+                        </div>
+                        <div id="catalogToolbarActions">
+                            <!-- Buttons rendered via JS (Request Book for User, Add Book for Admin) -->
+                        </div>
+                    </div>
+
+                    <div class="card mt-4">
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Title</th>
+                                        <th>Author</th>
+                                        <th>ISBN</th>
+                                        <th>Total Copies</th>
+                                        <th>Available</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="booksTableBody">
+                                    <tr><td colspan="8" class="text-center">Loading books catalog...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 3: MEMBERS DIRECTORY (ADMIN ONLY) -->
+                <section class="tab-pane" id="tab-members">
+                    <div class="toolbar">
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="memberSearchInput" placeholder="Search registered members by name or email...">
+                        </div>
+                        <button class="btn btn-primary" id="openAddMemberModalBtn">
+                            <i class="fa-solid fa-user-plus"></i> Add Member Record
+                        </button>
+                    </div>
+
+                    <div class="card mt-4">
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Full Name / Username</th>
+                                        <th>Email Address</th>
+                                        <th>Membership Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="membersTableBody">
+                                    <tr><td colspan="5" class="text-center">Loading members directory...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 4: LOANS & RETURNS -->
+                <section class="tab-pane" id="tab-loans">
+                    <div class="toolbar">
+                        <div class="filter-group">
+                            <button class="btn-filter active" data-filter="all">All Loans</button>
+                            <button class="btn-filter" data-filter="BORROWED">Active Borrowed</button>
+                            <button class="btn-filter" data-filter="OVERDUE">Overdue Only</button>
+                            <button class="btn-filter" data-filter="RETURNED">Returned History</button>
+                        </div>
+                    </div>
+
+                    <div class="card mt-4">
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Loan ID</th>
+                                        <th>Book ID</th>
+                                        <th>Member ID</th>
+                                        <th>Borrow Date</th>
+                                        <th>Due Date</th>
+                                        <th>Return Date</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="allLoansTableBody">
+                                    <tr><td colspan="8" class="text-center">Loading loans history...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 5: MY REQUESTS (USER ONLY) -->
+                <section class="tab-pane" id="tab-my-requests">
+                    <div class="toolbar">
+                        <h3>My Book Addition & Change Requests</h3>
+                        <button class="btn btn-primary" id="userRequestNewBookBtn">
+                            <i class="fa-solid fa-plus"></i> Submit New Request
+                        </button>
+                    </div>
+
+                    <div class="card mt-4">
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Request ID</th>
+                                        <th>Type</th>
+                                        <th>Title / Details</th>
+                                        <th>Author</th>
+                                        <th>Requested Changes</th>
+                                        <th>Date Submitted</th>
+                                        <th>Status</th>
+                                        <th>Admin Note</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="myRequestsTableBody">
+                                    <tr><td colspan="8" class="text-center">Loading your requests...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 6: PENDING APPROVALS INBOX (ADMIN ONLY) -->
+                <section class="tab-pane" id="tab-admin-inbox">
+                    <div class="toolbar">
+                        <h3><i class="fa-solid fa-inbox"></i> Pending User Book Addition Requests</h3>
+                    </div>
+
+                    <div class="card mt-4 mb-4">
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Requested By</th>
+                                        <th>Book Title</th>
+                                        <th>Author</th>
+                                        <th>ISBN</th>
+                                        <th>Copies</th>
+                                        <th>Reason / Note</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="pendingRequestsTableBody">
+                                    <tr><td colspan="8" class="text-center">No pending book addition requests</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="toolbar mt-4">
+                        <h3><i class="fa-solid fa-pen-to-square"></i> Pending User Book Edit / Change Requests</h3>
+                    </div>
+
+                    <div class="card mt-4">
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Target Book ID</th>
+                                        <th>Requested By</th>
+                                        <th>Proposed Title</th>
+                                        <th>Proposed Author</th>
+                                        <th>Proposed Copies</th>
+                                        <th>Reason / Description</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="pendingEditsTableBody">
+                                    <tr><td colspan="8" class="text-center">No pending book edit requests</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL: PORTAL ENTRY & AUTHENTICATION (LOGIN / SIGNUP) -->
+    <div class="modal open" id="authModal">
+        <div class="modal-content modal-md">
+            <div class="modal-header">
+                <h3>Welcome to LibFlow Portal</h3>
+            </div>
+            <div class="modal-body">
+                <!-- Role Selector Tabs -->
+                <div class="role-selector-tabs">
+                    <button class="role-tab active" id="tabUserAuth"><i class="fa-solid fa-user"></i> Member Portal</button>
+                    <button class="role-tab" id="tabAdminAuth"><i class="fa-solid fa-user-shield"></i> Master Admin</button>
+                </div>
+
+                <!-- User Auth Form (Login vs Signup) -->
+                <div id="userAuthSection">
+                    <div class="auth-subtabs">
+                        <button class="subtab active" id="subtabLogin">Sign In</button>
+                        <button class="subtab" id="subtabSignup">Register Account</button>
+                    </div>
+
+                    <form id="userLoginForm" class="mt-3">
+                        <div class="form-group">
+                            <label>Username / Email</label>
+                            <input type="text" id="userLoginUsername" placeholder="Enter your username" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="userLoginPassword" placeholder="Enter your password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Log In to Member Portal</button>
+                    </form>
+
+                    <form id="userSignupForm" class="mt-3 d-none">
+                        <div class="form-group">
+                            <label>Choose Username</label>
+                            <input type="text" id="userSignupUsername" placeholder="e.g. john_doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password (min 6 chars)</label>
+                            <input type="password" id="userSignupPassword" placeholder="••••••••" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Create Account & Join Library</button>
+                    </form>
+                </div>
+
+                <!-- Admin Auth Form -->
+                <div id="adminAuthSection" class="d-none">
+                    <p class="auth-hint"><i class="fa-solid fa-lock"></i> Restricted to Master Administrator.</p>
+                    <form id="adminLoginForm" class="mt-3">
+                        <div class="form-group">
+                            <label>Admin Username</label>
+                            <input type="text" id="adminUsername" placeholder="Enter admin username" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Master Password</label>
+                            <input type="password" id="adminPassword" placeholder="Enter admin password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Log In as Admin</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: REQUEST NEW BOOK (USER) -->
+    <div class="modal" id="requestBookModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Submit Book Addition Request to Admin</h3>
+                <button class="modal-close" data-close="requestBookModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="requestBookForm">
+                    <div class="form-group">
+                        <label>Book Title *</label>
+                        <input type="text" id="reqBookTitle" placeholder="e.g. Introduction to Algorithms" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Author *</label>
+                        <input type="text" id="reqBookAuthor" placeholder="e.g. Thomas H. Cormen" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col">
+                            <label>ISBN *</label>
+                            <input type="text" id="reqBookIsbn" placeholder="978-0262033848" required>
+                        </div>
+                        <div class="form-group col">
+                            <label>Requested Copies *</label>
+                            <input type="number" id="reqBookCopies" min="1" value="2" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Reason / Note for Admin</label>
+                        <textarea id="reqBookReason" rows="3" placeholder="Why should this book be added to our library?"></textarea>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-close="requestBookModal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Send Request to Admin</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: REQUEST BOOK EDIT (USER - OPTIONAL FIELDS) -->
+    <div class="modal" id="requestEditModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Request Book Changes to Admin</h3>
+                <button class="modal-close" data-close="requestEditModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="requestEditForm">
+                    <input type="hidden" id="editReqBookId">
+                    <div class="form-group">
+                        <label>Target Book Title</label>
+                        <input type="text" id="editReqTargetTitle" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Proposed New Title (Optional)</label>
+                        <input type="text" id="editReqProposedTitle" placeholder="Fill only if you want to change title">
+                    </div>
+                    <div class="form-group">
+                        <label>Proposed New Author (Optional)</label>
+                        <input type="text" id="editReqProposedAuthor" placeholder="Fill only if you want to change author">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col">
+                            <label>Proposed New ISBN (Optional)</label>
+                            <input type="text" id="editReqProposedIsbn" placeholder="e.g. 978-1234567890">
+                        </div>
+                        <div class="form-group col">
+                            <label>Proposed Copies Count (Optional)</label>
+                            <input type="number" id="editReqProposedCopies" min="1" placeholder="e.g. 10">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Reason for Requested Change *</label>
+                        <textarea id="editReqReason" rows="3" placeholder="Describe why this change is needed" required></textarea>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-close="requestEditModal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Submit Change Request</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: DIRECT ADD BOOK (ADMIN ONLY) -->
+    <div class="modal" id="addBookModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Directly Add Book to Catalog (Admin)</h3>
+                <button class="modal-close" data-close="addBookModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addBookForm">
+                    <div class="form-group">
+                        <label>Book Title *</label>
+                        <input type="text" id="bookTitleInput" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Author *</label>
+                        <input type="text" id="bookAuthorInput" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col">
+                            <label>ISBN *</label>
+                            <input type="text" id="bookIsbnInput" required>
+                        </div>
+                        <div class="form-group col">
+                            <label>Total Copies *</label>
+                            <input type="number" id="bookCopiesInput" min="1" value="5" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-close="addBookModal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save to Catalog</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
